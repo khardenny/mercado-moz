@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo | Mercado Moz</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <a href="/">Mercado<span>Moz</span> Admin</a>
+            </div>
+            <nav class="main-nav">
+                <a href="/" class="btn btn-text">Sair do Admin</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="admin-layout">
+            <aside class="sidebar">
+                <nav class="side-nav">
+                    <button class="btn btn-text active" onclick="showTab('products')"><i data-lucide="package"></i> Aprovar Produtos</button>
+                    <button class="btn btn-text" onclick="showTab('users')"><i data-lucide="users"></i> Gerir Vendedores</button>
+                </nav>
+            </aside>
+
+            <section class="content">
+                <!-- Products Management Tab -->
+                <div id="products-tab" class="tab-content">
+                    <h2>Gestão de Produtos</h2>
+                    <div class="admin-table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Produto</th>
+                                    <th>Vendedor</th>
+                                    <th>Preço</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-products-list">
+                                <!-- Loaded via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Users Management Tab -->
+                <div id="users-tab" class="tab-content hidden">
+                    <h2>Gestão de Vendedores</h2>
+                    <div class="admin-table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>Email</th>
+                                    <th>Província</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-users-list">
+                                <!-- Loaded via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <style>
+        .admin-layout { display: grid; grid-template-columns: 250px 1fr; gap: 30px; margin-top: 40px; }
+        .sidebar { background: white; border-radius: var(--radius); padding: 20px; height: fit-content; box-shadow: var(--shadow); }
+        .side-nav { display: flex; flex-direction: column; gap: 10px; }
+        .side-nav .btn { justify-content: flex-start; width: 100%; }
+        .side-nav .btn.active { background: var(--bg); color: var(--primary); }
+        
+        .admin-table-container { background: white; border-radius: var(--radius); box-shadow: var(--shadow); overflow-x: auto; margin-top: 20px; }
+        .admin-table { width: 100%; border-collapse: collapse; text-align: left; }
+        .admin-table th, .admin-table td { padding: 15px; border-bottom: 1px solid var(--border); }
+        .admin-table th { background: var(--bg); font-weight: 600; }
+        
+        .status-badge { padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; text-transform: uppercase; }
+        .status-pending { background: #fef3c7; color: #92400e; }
+        .status-approved { background: #dcfce7; color: #166534; }
+        .status-rejected { background: #fee2e2; color: #991b1b; }
+        
+        .action-btns { display: flex; gap: 8px; }
+        .btn-sm { padding: 6px 12px; font-size: 12px; }
+
+        .seller-details-content { margin-top: 20px; }
+        .seller-info-item { margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+        .seller-info-item label { font-weight: 600; color: var(--text-muted); display: block; font-size: 12px; text-transform: uppercase; }
+        .seller-info-item p { font-size: 16px; margin-top: 5px; }
+        
+        @media (max-width: 992px) {
+            .admin-layout { grid-template-columns: 1fr; }
+        }
+    </style>
+
+    <!-- Seller Details Modal -->
+    <div id="seller-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="hideModal('seller-modal')">&times;</span>
+            <h2>Perfil do Vendedor</h2>
+            <div id="seller-details" class="seller-details-content">
+                <!-- Loaded via JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/admin.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Vendedor | Mercado Moz</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <a href="/">Mercado<span>Moz</span></a>
+            </div>
+            <nav class="main-nav">
+                <a href="/" class="btn btn-text">Voltar ao Início</a>
+                <button class="btn btn-primary" onclick="showModal('add-product-modal')">Publicar Produto</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="dashboard-header">
+            <h1>Meus Produtos</h1>
+            <p>Gerencie seus anúncios e use ferramentas de IA para vender mais.</p>
+        </div>
+
+        <div id="my-products-grid" class="products-grid">
+            <!-- Products will be loaded here -->
+            <div class="loading">Carregando seus produtos...</div>
+        </div>
+    </main>
+
+    <!-- Add Product Modal -->
+    <div id="add-product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="hideModal('add-product-modal')">&times;</span>
+            <h2>Publicar Novo Produto</h2>
+            
+            <div class="ai-tools-banner">
+                <p><i data-lucide="sparkles"></i> <strong>Dica de IA:</strong> Use nossas ferramentas para criar anúncios profissionais.</p>
+                <div class="ai-buttons">
+                    <button class="btn btn-outline btn-sm" id="ai-analyze-btn"><i data-lucide="scan"></i> Analisar Foto</button>
+                    <button class="btn btn-outline btn-sm" id="ai-generate-btn"><i data-lucide="image"></i> Gerar com IA</button>
+                    <button class="btn btn-outline btn-sm" id="ai-edit-btn"><i data-lucide="wand-2"></i> Editar com IA</button>
+                </div>
+            </div>
+
+            <form id="add-product-form">
+                <div class="form-group">
+                    <label>Foto do Produto</label>
+                    <div class="image-upload-container">
+                        <input type="file" id="product-image-input" accept="image/*">
+                        <div id="image-preview" class="image-preview">
+                            <i data-lucide="camera" size="48"></i>
+                            <span>Clique para carregar ou use as ferramentas de IA</span>
+                        </div>
+                    </div>
+                    <input type="hidden" name="image_url" id="image-url-hidden">
+                </div>
+
+                <div class="form-group">
+                    <label>Título</label>
+                    <input type="text" name="title" id="product-title" required placeholder="Ex: iPhone 15 Pro Max">
+                </div>
+
+                <div class="form-group">
+                    <label>Descrição</label>
+                    <textarea name="description" id="product-description" rows="4" required placeholder="Descreva o estado, especificações, etc."></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Preço (MZN)</label>
+                        <input type="number" name="price" id="product-price" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Localização</label>
+                        <select name="location" required>
+                            <option value="Maputo">Maputo</option>
+                            <option value="Gaza">Gaza</option>
+                            <option value="Inhambane">Inhambane</option>
+                            <option value="Sofala">Sofala</option>
+                            <option value="Manica">Manica</option>
+                            <option value="Tete">Tete</option>
+                            <option value="Zambézia">Zambézia</option>
+                            <option value="Nampula">Nampula</option>
+                            <option value="Niassa">Niassa</option>
+                            <option value="Cabo Delgado">Cabo Delgado</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>WhatsApp para Contato</label>
+                    <input type="tel" name="whatsapp_number" placeholder="258840000000" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Publicar para Aprovação</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- AI Generate Modal -->
+    <div id="ai-generate-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="hideModal('ai-generate-modal')">&times;</span>
+            <h2>Gerar Imagem com IA</h2>
+            <div class="form-group">
+                <label>O que você quer gerar?</label>
+                <input type="text" id="ai-gen-prompt" placeholder="Ex: Um carro de luxo preto estacionado em Maputo">
+            </div>
+            <div class="form-group">
+                <label>Proporção (Aspect Ratio)</label>
+                <select id="ai-gen-ratio">
+                    <option value="1:1">1:1 (Quadrado)</option>
+                    <option value="3:4">3:4 (Retrato)</option>
+                    <option value="4:3">4:3 (Paisagem)</option>
+                    <option value="16:9">16:9 (Widescreen)</option>
+                    <option value="9:16">9:16 (Stories)</option>
+                </select>
+            </div>
+            <button class="btn btn-primary btn-block" id="ai-gen-submit">Gerar Imagem</button>
+            <div id="ai-gen-result" class="ai-result-container hidden">
+                <img id="ai-gen-img" src="" alt="Gerada">
+                <button class="btn btn-secondary btn-block" id="ai-gen-use">Usar esta imagem</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Edit Modal -->
+    <div id="ai-edit-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="hideModal('ai-edit-modal')">&times;</span>
+            <h2>Editar Imagem com IA</h2>
+            <p>Diga o que você quer mudar na foto atual.</p>
+            <div class="form-group">
+                <label>Comando de Edição</label>
+                <input type="text" id="ai-edit-prompt" placeholder="Ex: Remova o fundo desta imagem">
+            </div>
+            <button class="btn btn-primary btn-block" id="ai-edit-submit">Editar Imagem</button>
+            <div id="ai-edit-result" class="ai-result-container hidden">
+                <img id="ai-edit-img" src="" alt="Editada">
+                <button class="btn btn-secondary btn-block" id="ai-edit-use">Usar esta imagem</button>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .dashboard-header { margin: 40px 0; }
+        .ai-tools-banner { background: var(--bg); border: 1px dashed var(--primary); padding: 15px; border-radius: var(--radius); margin-bottom: 20px; }
+        .ai-buttons { display: flex; gap: 10px; margin-top: 10px; }
+        .image-upload-container { border: 2px dashed var(--border); border-radius: var(--radius); height: 200px; display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; overflow: hidden; }
+        .image-upload-container input { position: absolute; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+        .image-preview { display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--text-muted); }
+        .image-preview img { width: 100%; height: 100%; object-fit: cover; }
+        .ai-result-container { margin-top: 20px; text-align: center; }
+        .ai-result-container img { max-width: 100%; border-radius: var(--radius); margin-bottom: 10px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    </style>
+
+    <script src="/js/dashboard.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

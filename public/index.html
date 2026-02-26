@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mercado Moz | O seu marketplace em Moçambique</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <a href="/">Mercado<span>Moz</span></a>
+            </div>
+            <nav class="main-nav">
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="O que você procura?">
+                    <button id="search-btn" title="Pesquisar"><i data-lucide="search"></i></button>
+                    <button id="ai-visual-search-btn" title="Pesquisa Visual (IA)" class="btn-icon"><i data-lucide="camera"></i></button>
+                    <button id="ai-nearby-btn" title="Vendedores Próximos (IA)" class="btn-icon"><i data-lucide="map-pin"></i></button>
+                </div>
+                <input type="file" id="ai-visual-search-input" class="hidden" accept="image/*">
+                <div class="nav-actions">
+                    <button id="toggle-light-mode" title="Modo Leve"><i data-lucide="zap"></i></button>
+                    <div id="auth-links">
+                        <button class="btn btn-outline" onclick="showModal('login-modal')">Entrar</button>
+                        <button class="btn btn-primary" onclick="showModal('register-modal')">Cadastrar</button>
+                    </div>
+                    <div id="user-menu" class="hidden">
+                        <span id="user-name"></span>
+                        <button class="btn btn-primary" onclick="location.href='/dashboard.html'">Vender</button>
+                        <button class="btn btn-text" id="logout-btn">Sair</button>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero / Filters -->
+    <section class="hero">
+        <div class="container">
+            <h1>Compre e venda em todo Moçambique</h1>
+            <div class="filters">
+                <select id="province-filter">
+                    <option value="">Todas as Províncias</option>
+                    <option value="Maputo">Maputo</option>
+                    <option value="Gaza">Gaza</option>
+                    <option value="Inhambane">Inhambane</option>
+                    <option value="Sofala">Sofala</option>
+                    <option value="Manica">Manica</option>
+                    <option value="Tete">Tete</option>
+                    <option value="Zambézia">Zambézia</option>
+                    <option value="Nampula">Nampula</option>
+                    <option value="Niassa">Niassa</option>
+                    <option value="Cabo Delgado">Cabo Delgado</option>
+                </select>
+                <button class="btn btn-secondary" id="apply-filters">Filtrar</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <section class="products-section">
+            <h2 id="section-title">Produtos em Destaque</h2>
+            <div id="products-grid" class="products-grid">
+                <!-- Products will be loaded here -->
+                <div class="loading">Carregando produtos...</div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <h3>Mercado Moz</h3>
+                    <p>O maior marketplace local de Moçambique.</p>
+                    <div class="payment-methods">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/M-Pesa_logo.png/320px-M-Pesa_logo.png" alt="M-Pesa" class="payment-icon">
+                        <img src="https://www.emola.co.mz/wp-content/uploads/2021/04/e-mola-logo.png" alt="e-Mola" class="payment-icon">
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Links Úteis</h4>
+                    <ul>
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#">Termos de Uso</a></li>
+                        <li><a href="#">Privacidade</a></li>
+                        <li><a href="#">Ajuda</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Mercado Moz. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="hideModal('login-modal')">&times;</span>
+            <h2>Entrar</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Senha</label>
+                    <input type="password" name="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="hideModal('register-modal')">&times;</span>
+            <h2>Criar Conta</h2>
+            <form id="register-form">
+                <div class="form-group">
+                    <label>Nome Completo</label>
+                    <input type="text" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Telefone</label>
+                    <input type="tel" name="phone" placeholder="84/85/82/87..." required>
+                </div>
+                <div class="form-group">
+                    <label>Província</label>
+                    <select name="province" required>
+                        <option value="Maputo">Maputo</option>
+                        <option value="Gaza">Gaza</option>
+                        <option value="Inhambane">Inhambane</option>
+                        <option value="Sofala">Sofala</option>
+                        <option value="Manica">Manica</option>
+                        <option value="Tete">Tete</option>
+                        <option value="Zambézia">Zambézia</option>
+                        <option value="Nampula">Nampula</option>
+                        <option value="Niassa">Niassa</option>
+                        <option value="Cabo Delgado">Cabo Delgado</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Senha</label>
+                    <input type="password" name="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Cadastrar</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

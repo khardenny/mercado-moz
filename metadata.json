@@ -1,0 +1,5 @@
+{
+  "name": "Mercado Moz",
+  "description": "Marketplace moderno adaptado ao mercado de Moçambique com suporte a pagamentos locais e modo leve.",
+  "requestFramePermissions": ["geolocation"]
+}
